@@ -37,7 +37,7 @@ public class SecureHttpRequestHandlerMTLSKeyStoreTest
 
         Exception exception = assertThrows( RuntimeException.class,
                                             () -> runFunction( "/lib/test/secure-request-test.js", "withCertificatesGetRequest",
-                                                               server.url( "/my/url" ), serverCertificateBytes ) );
+                                                               server.url( "/my/url" ).toString(), serverCertificateBytes ) );
 
         assertTrue(
             Throwables.getCausalChain( exception ).stream().map( Throwable::getClass ).anyMatch( c -> c == SSLHandshakeException.class ) );

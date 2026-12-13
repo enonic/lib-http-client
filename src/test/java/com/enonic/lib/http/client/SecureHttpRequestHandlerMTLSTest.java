@@ -33,7 +33,7 @@ public class SecureHttpRequestHandlerMTLSTest
         runFunction(
             "/lib/test/secure-request-test.js",
             "withCertificatesGetRequest",
-            server.url( "/my/url" ),
+            server.url( "/my/url" ).toString(),
             serverCertificateBytes,
             clientCertificateBytes
         );
@@ -50,7 +50,7 @@ public class SecureHttpRequestHandlerMTLSTest
         Exception exception = assertThrows(RuntimeException.class, () -> runFunction(
             "/lib/test/secure-request-test.js",
             "withCertificatesGetRequest",
-            server.url( "/my/url" ),
+            server.url( "/my/url" ).toString(),
             serverCertificateBytes
         ));
 

@@ -53,7 +53,7 @@ public class SecureHttpRequestJavaDefaultTest
         response.setHeader( "content-type", "text/plain" );
         server.enqueue( response );
 
-        runFunction( "/lib/test/secure-request-test.js", "withNoCertificatesGetRequest", server.url( "/my/url" ) );
+        runFunction( "/lib/test/secure-request-test.js", "withNoCertificatesGetRequest", server.url( "/my/url" ).toString() );
     }
 
     @Test
@@ -72,7 +72,7 @@ public class SecureHttpRequestJavaDefaultTest
         response.setHeader( "content-type", "text/plain" );
         server.enqueue( response );
 
-        runFunction( "/lib/test/secure-request-test.js", "withCertificatesGetRequest", server.url( "/my/url" ), null,
+        runFunction( "/lib/test/secure-request-test.js", "withCertificatesGetRequest", server.url( "/my/url" ).toString(), null,
                      clientCertificateBytes );
     }
 }
