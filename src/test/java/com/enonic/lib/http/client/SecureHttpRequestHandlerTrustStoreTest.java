@@ -48,7 +48,7 @@ public class SecureHttpRequestHandlerTrustStoreTest
         response.setHeader( "content-type", "text/plain" );
         server.enqueue( response );
 
-        runFunction( "/lib/test/secure-request-test.js", "withNoCertificatesGetRequest", server.url( "/my/url" ) );
+        runFunction( "/lib/test/secure-request-test.js", "withNoCertificatesGetRequest", server.url( "/my/url" ).toString() );
     }
 
     @Test
@@ -61,7 +61,7 @@ public class SecureHttpRequestHandlerTrustStoreTest
 
         Exception exception = assertThrows( RuntimeException.class,
                                             () -> runFunction( "/lib/test/secure-request-test.js", "withNoCertificatesGetRequest",
-                                                               server.url( "/my/url" ) ) );
+                                                               server.url( "/my/url" ).toString() ) );
 
         assertTrue(
             Throwables.getCausalChain( exception ).stream().map( Throwable::getClass ).anyMatch( c -> c == SSLHandshakeException.class ) );

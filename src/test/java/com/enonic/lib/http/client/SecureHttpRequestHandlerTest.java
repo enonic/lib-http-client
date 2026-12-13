@@ -35,7 +35,7 @@ public class SecureHttpRequestHandlerTest
         response.setHeader( "content-type", "text/plain" );
         server.enqueue( response );
 
-        runFunction( "/lib/test/secure-request-test.js", "withCertificatesGetRequest", server.url( "/my/url" ), serverCertificateBytes );
+        runFunction( "/lib/test/secure-request-test.js", "withCertificatesGetRequest", server.url( "/my/url" ).toString(), serverCertificateBytes );
     }
 
     @Test
@@ -56,7 +56,7 @@ public class SecureHttpRequestHandlerTest
 
         Exception exception = assertThrows( RuntimeException.class,
                                             () -> runFunction( "/lib/test/secure-request-test.js", "withCertificatesGetRequest",
-                                                               server.url( "/my/url" ), invalidServerCertificateBytes ) );
+                                                               server.url( "/my/url" ).toString(), invalidServerCertificateBytes ) );
 
         assertTrue(
             Throwables.getCausalChain( exception ).stream().map( Throwable::getClass ).anyMatch( c -> c == SSLHandshakeException.class ) );
