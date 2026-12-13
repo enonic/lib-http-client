@@ -6,6 +6,10 @@ plugins {
     id 'com.enonic.xp.base'
 }
 
+xp {
+    scriptEngines = ['Nashorn', 'GraalJS']
+}
+
 dependencies {
     compileOnly xplibs.api.script
     compileOnly xplibs.api.core
@@ -27,7 +31,7 @@ dependencies {
 
 repositories {
     mavenCentral()
-    xp.enonicRepo()
+    xp.enonicRepo('dev')
 }
 
 test {
